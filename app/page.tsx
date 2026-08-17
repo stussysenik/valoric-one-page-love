@@ -1,69 +1,75 @@
-import Image from "next/image";
+'use client'
 
-export default function Home() {
+import Link from 'next/link'
+import { useState } from 'react'
+
+const templates = [
+  { slug: 'v3-minimal', name: 'The essentialist', type: 'Minimal', color: 'coral', note: 'One clear idea. Zero noise.' },
+  { slug: 'v2-problem-solution', name: 'The sharpener', type: 'Problem → solution', color: 'blue', note: 'Make the cost of waiting obvious.' },
+  { slug: 'v6-story', name: 'The storyteller', type: 'Story-driven', color: 'purple', note: 'Turn the product into a point of view.' },
+]
+
+const capabilities = [
+  ['01', 'Brief', 'Turn a messy product thought into a precise creative direction.'],
+  ['02', 'Compose', 'Explore six information architectures at the same time.'],
+  ['03', 'Refine', 'Edit copy, tokens, and structure in one lightweight workspace.'],
+  ['04', 'Ship', 'Download clean HTML that belongs to you and works anywhere.'],
+]
+
+export default function LandingPage() {
+  const [activeTemplate, setActiveTemplate] = useState(templates[0])
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <main className="site-shell">
+      <nav className="nav container" aria-label="Primary navigation">
+        <Link href="/" className="wordmark"><span className="wordmark-mark">V</span> valoric</Link>
+        <div className="nav-links">
+          <a href="#proof">Proof</a><a href="#kernel">Kernel</a><a href="#principles">Principles</a>
+          <Link href="/tool" className="nav-cta">Open the studio <span>↗</span></Link>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </nav>
+
+      <section className="hero container">
+        <div className="hero-copy">
+          <p className="eyebrow"><span className="status-dot" /> The always-available design system</p>
+          <h1>Build the page<br /><em>your product</em><br />deserves.</h1>
+          <p className="hero-lede">Valoric is the quiet, capable workspace for B2B teams who care how their ideas land. Brief it once. Shape the signal. Ship the sharpest version.</p>
+          <div className="hero-actions">
+            <Link href="/tool" className="button button-primary">Start with a brief <span>→</span></Link>
+            <a href="#proof" className="text-link">See generated work <span>↓</span></a>
+          </div>
+          <div className="hero-meta"><span>✦ Six directions</span><span>⌁ Quality-gated</span><span>↗ Yours to ship</span></div>
         </div>
-      </main>
-    </div>
-  );
+        <div className="hero-art" aria-label="A preview of the Valoric studio">
+          <div className="art-topline"><span>VALORIC / STUDIO</span><span>● LIVE</span></div>
+          <div className="art-grid-lines" />
+          <div className="art-copy"><span className="art-kicker">A better working rhythm</span><strong>Make room<br /><i>for the good stuff.</i></strong><span className="art-arrow">↗</span></div>
+          <div className="art-note">BRIEF / 001<br /><b>Remote work,<br />without the drag.</b></div>
+          <div className="art-footer"><span>01 — 06</span><span>SCROLL TO EXPLORE ↓</span></div>
+        </div>
+      </section>
+
+      <section className="proof-section" id="proof">
+        <div className="container">
+          <div className="section-heading"><div><p className="eyebrow">01 / The proof</p><h2>Good taste,<br /><em>on demand.</em></h2></div><p>Not a moodboard. Not a promise. These are complete, responsive pages generated by the system — ready to inspect, edit, and ship.</p></div>
+          <div className="proof-layout">
+            <div className="template-list" role="tablist" aria-label="Generated directions">
+              {templates.map((template, index) => <button key={template.slug} className={`template-tab ${activeTemplate.slug === template.slug ? 'is-active' : ''}`} onClick={() => setActiveTemplate(template)} role="tab" aria-selected={activeTemplate.slug === template.slug}><span>0{index + 1}</span><b>{template.name}</b><small>{template.type}</small><i>↗</i></button>)}
+              <Link href="/tool" className="template-more">Generate your own direction <span>→</span></Link>
+            </div>
+            <div className={`preview-frame ${activeTemplate.color}`}><div className="preview-toolbar"><span><i /><i /><i /></span><b>{activeTemplate.slug}.html</b><span className="passed">✓ 5/5 gates</span></div><div className="preview-window"><iframe key={activeTemplate.slug} title={`${activeTemplate.name} generated website`} src={`/api/showcase/${activeTemplate.slug}`} loading="lazy" /></div><div className="preview-caption"><span><b>{activeTemplate.name}</b><br />{activeTemplate.note}</span><a href={`/api/showcase/${activeTemplate.slug}`} target="_blank" rel="noreferrer">Open full page ↗</a></div></div>
+          </div>
+        </div>
+      </section>
+
+      <section className="kernel-section" id="kernel"><div className="container kernel-grid"><div><p className="eyebrow">02 / The micro-kernel</p><h2>Small enough<br />to stay <em>sharp.</em></h2><p className="section-copy">The product is deliberately compact: a brief, a set of composable decisions, and a quality loop that keeps the output honest. No dashboard sprawl. No black box.</p><Link href="/tool" className="text-link">Open the working surface <span>↗</span></Link></div><div className="capability-list">{capabilities.map(([number, title, copy]) => <div className="capability" key={number}><span>{number}</span><div><h3>{title}</h3><p>{copy}</p></div><b>↗</b></div>)}</div></div></section>
+
+      <section className="principles-section" id="principles"><div className="container"><p className="eyebrow">03 / Working principles</p><div className="principles"><article><span>01</span><h3>Clarity<br />beats volume.</h3><p>Every surface earns its place. The suite helps teams decide what matters before it asks them to decorate.</p></article><article><span>02</span><h3>Range<br />before polish.</h3><p>See materially different directions early. Better choices happen when the first idea is not the only idea.</p></article><article><span>03</span><h3>Ownership<br />is a feature.</h3><p>Your final page is plain, portable HTML. No lock-in, no mystery layer between your team and the work.</p></article></div></div></section>
+
+      <section className="pricing-section" id="pricing"><div className="container"><div className="section-heading"><div><p className="eyebrow">04 / A sane commercial model</p><h2>Start small.<br /><em>Grow with proof.</em></h2></div><p>Simple levels for the people actually making the work. Upgrade when the workflow earns it — not because a feature was put behind a gate.</p></div><div className="pricing-grid"><article><span>For one good page</span><h3>$19 <small>/ brief</small></h3><p>Six directions, quality gates, portable HTML.</p><Link href="/tool">Start a brief ↗</Link></article><article className="pricing-featured"><span>For a small team</span><h3>$149 <small>/ month</small></h3><p>Unlimited exploration, shared projects, reusable systems.</p><Link href="/tool">Join the studio ↗</Link></article><article><span>For the design partner</span><h3>Custom</h3><p>Team seats, client workspaces, brand-specific kernels.</p><a href="mailto:hello@valoric.studio">Talk to us ↗</a></article></div></div></section>
+
+      <section className="final-cta"><div className="container"><p className="eyebrow">Your next best page is waiting</p><h2>Bring the brief.<br /><em>Leave with the signal.</em></h2><Link href="/tool" className="button button-light">Open Valoric Studio <span>↗</span></Link></div></section>
+      <footer className="footer container"><Link href="/" className="wordmark"><span className="wordmark-mark">V</span> valoric</Link><span>Designed for the people doing the work.</span><span>© 2026</span></footer>
+    </main>
+  )
 }

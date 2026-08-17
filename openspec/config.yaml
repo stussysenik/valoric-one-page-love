@@ -1,0 +1,33 @@
+schema: spec-driven
+
+# Project context (optional)
+context: |
+  Tech stack: Next.js 16, TypeScript, Tailwind CSS, SQLite, Drizzle ORM
+  Auth: Auth.js v5 (NextAuth) with credentials provider
+  Payments: Stripe Billing (subscription + metered overages)
+  Email: Resend + React Email
+  Deployment: Vercel (serverless)
+  Domain: AI landing page generator (B2B SaaS)
+  Moat: Generation pipeline with 5 quality gates, Ed25519 signing
+  Conventions: Functional patterns, branded types, exhaustive matching
+  Registry interface MUST be preserved: set, get, findByBrief, list, count, delete
+  Stripe keys needed: STRIPE_SECRET_KEY, STRIPE_PUBLISHABLE_KEY, STRIPE_WEBHOOK_SECRET
+
+# Per-artifact rules (optional)
+rules:
+  proposal:
+    - Keep proposals under 500 words
+    - Always include a "Non-goals" section
+  tasks:
+    - Break tasks into chunks of max 2 hours
+    - Order tasks by dependency (infrastructure first)
+
+# Per-operation guidance (optional)
+operations:
+  apply:
+    guidance:
+      - Run lint and typecheck after each task group
+      - Test webhook endpoints with Stripe CLI before deploying
+  archive:
+    guidance:
+      - Summarize the archive outcome before finishing

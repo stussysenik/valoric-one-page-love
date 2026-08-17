@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flowtrace — Get Your Free Trial Now</title>
+<style>
+:root {
+  --valoric-bg: #0E0E10;
+  --valoric-surface: #17171C;
+  --valoric-surface2: #1F1F26;
+  --valoric-border: #2C2C35;
+  --valoric-border-strong: #3A3A45;
+  --valoric-text: #EDEDF0;
+  --valoric-text-dim: #9A9AA6;
+  --valoric-text-faint: #63636E;
+  --valoric-accent: #5C7CFF;
+  --valoric-accent-hover: #7192FF;
+  valoric-accent-pressed: #4665E0;
+  --valoric-accent-pressed: #4665E0;
+  --valoric-danger: #FF5C5C;
+  --valoric-radius-control: 2px;
+  --valoric-radius-card: 4px;
+  --valoric-radius-panel: 6px;
+  --valoric-radius-dialog: 8px;
+  --valoric-radius-pill: 999px;
+  --valoric-display: 28px;
+  --valoric-title: 20px;
+  --valoric-heading: 15px;
+  --valoric-body: 13px;
+  --valoric-label: 12px;
+  --valoric-caption: 11px;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 16px; scroll-behavior: smooth; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  background-color: var(--valoric-bg);
+  color: var(--valoric-text);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--valoric-accent); text-decoration: none; transition: color 0.15s; }
+a:hover { color: var(--valoric-accent-hover); }
+
+.valoric-container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+.valoric-section { padding: 64px 0; }
+
+nav {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 16px 24px; border-bottom: 1px solid var(--valoric-border);
+  background: var(--valoric-bg); position: sticky; top: 0; z-index: 100;
+}
+.nav-logo { font-size: var(--valoric-title); font-weight: 700; color: var(--valoric-text); }
+.nav-logo span { color: var(--valoric-accent); }
+.nav-links { display: flex; gap: 24px; align-items: center; }
+.nav-links a { color: var(--valoric-text-dim); font-size: var(--valoric-body); }
+.nav-links a:hover { color: var(--valoric-text); }
+
+.valoric-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  font-family: inherit; font-size: var(--valoric-body); font-weight: 600;
+  padding: 8px 16px; border-radius: var(--valoric-radius-control);
+  border: 1px solid transparent; cursor: pointer; transition: all 0.15s;
+  text-decoration: none; line-height: 1.4;
+}
+.valoric-btn-primary {
+  background: var(--valoric-accent); color: var(--valoric-color-text); border-color: var(--valoric-accent);
+}
+.valoric-btn-primary:hover { background: var(--valoric-accent-hover); border-color: var(--valoric-accent-hover); color: var(--valoric-color-text); }
+.valoric-btn-primary:active { background: var(--valoric-accent-pressed); border-color: var(--valoric-accent-pressed); }
+.valoric-btn-secondary {
+  background: transparent; color: var(--valoric-text); border-color: var(--valoric-border-strong);
+}
+.valoric-btn-secondary:hover { border-color: var(--valoric-text-dim); }
+
+.valoric-display { font-size: var(--valoric-display); font-weight: 700; line-height: 1.2; letter-spacing: -0.02em; }
+.valoric-title { font-size: var(--valoric-title); font-weight: 600; line-height: 1.3; }
+.valoric-heading { font-size: var(--valoric-heading); font-weight: 600; line-height: 1.4; }
+.valoric-body { font-size: var(--valoric-body); color: var(--valoric-text-dim); line-height: 1.6; }
+.valoric-label { font-size: var(--valoric-label); font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--valoric-text-faint); }
+.valoric-caption { font-size: var(--valoric-caption); color: var(--valoric-text-faint); }
+
+/* Hero — urgency + email capture */
+.hero { text-align: center; padding: 64px 24px 48px; }
+.hero .valoric-display { max-width: 720px; margin: 0 auto 12px; }
+.hero .valoric-body { max-width: 560px; margin: 0 auto 32px; font-size: 15px; }
+.email-capture {
+  display: flex; gap: 8px; justify-content: center; max-width: 440px; margin: 0 auto 12px;
+}
+.email-input {
+  flex: 1; padding: 12px 16px; background: var(--valoric-surface);
+  border: 1px solid var(--valoric-border); border-radius: var(--valoric-radius-control);
+  color: var(--valoric-text); font-family: inherit; font-size: var(--valoric-body);
+  outline: none; transition: border-color 0.15s;
+}
+.email-input:focus { border-color: var(--valoric-accent); }
+.email-input::placeholder { color: var(--valoric-text-faint); }
+.email-capture .valoric-btn { padding: 12px 24px; font-size: 14px; }
+.hero-trust { font-size: var(--valoric-caption); color: var(--valoric-text-faint); }
+
+/* Logo social proof */
+.logo-proof {
+  background: var(--valoric-surface); border-top: 1px solid var(--valoric-border);
+  border-bottom: 1px solid var(--valoric-border); padding: 32px 24px; text-align: center;
+}
+.logo-proof .valoric-label { margin-bottom: 16px; }
+.logo-proof-inner { display: flex; align-items: center; justify-content: center; gap: 48px; flex-wrap: wrap; opacity: 0.5; }
+.logo-item { font-size: 16px; font-weight: 700; color: var(--valoric-text-dim); }
+
+/* Features 3-col */
+.features-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.valoric-card {
+  background: var(--valoric-surface); border: 1px solid var(--valoric-border);
+  border-radius: var(--valoric-radius-card); padding: 24px; transition: border-color 0.2s;
+}
+.valoric-card:hover { border-color: var(--valoric-border-strong); }
+.card-icon {
+  width: 40px; height: 40px; border-radius: var(--valoric-radius-card);
+  background: rgba(92, 124, 255, 0.1); display: flex; align-items: center; justify-content: center;
+  margin-bottom: 16px; font-size: 18px;
+}
+.valoric-card .valoric-title { font-size: 17px; margin-bottom: 8px; }
+
+/* How it works — 3 steps */
+.steps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; position: relative; }
+.step { text-align: center; position: relative; }
+.step-number {
+  width: 48px; height: 48px; border-radius: var(--valoric-radius-pill);
+  background: var(--valoric-accent); color: var(--valoric-color-text); font-size: 18px; font-weight: 700;
+  display: flex; align-items: center; justify-content: center; margin: 0 auto 16px;
+}
+.step .valoric-title { font-size: 17px; margin-bottom: 8px; }
+
+/* Testimonials */
+.testimonials-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.testimonial-card {
+  background: var(--valoric-surface); border: 1px solid var(--valoric-border);
+  border-radius: var(--valoric-radius-card); padding: 24px;
+}
+.testimonial-card .valoric-body { margin-bottom: 16px; font-style: italic; }
+.testimonial-author { display: flex; align-items: center; gap: 12px; }
+.avatar {
+  width: 36px; height: 36px; border-radius: var(--valoric-radius-pill);
+  background: var(--valoric-surface2); display: flex; align-items: center; justify-content: center;
+  font-size: var(--valoric-label); font-weight: 600; color: var(--valoric-text);
+}
+.author-name { font-size: var(--valoric-body); font-weight: 600; color: var(--valoric-text); }
+.author-role { font-size: var(--valoric-caption); color: var(--valoric-text-faint); }
+
+/* Pricing */
+.pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.pricing-card {
+  background: var(--valoric-surface); border: 1px solid var(--valoric-border);
+  border-radius: var(--valoric-radius-card); padding: 32px 24px; position: relative;
+}
+.pricing-card.featured { border-color: var(--valoric-accent); }
+.pricing-card.featured::before {
+  content: "Most popular"; position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
+  background: var(--valoric-accent); color: var(--valoric-color-text); font-size: var(--valoric-caption);
+  padding: 2px 12px; border-radius: var(--valoric-radius-pill); font-weight: 600;
+}
+.pricing-tier { font-size: var(--valoric-label); color: var(--valoric-accent); font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; }
+.pricing-amount { font-size: 32px; font-weight: 700; margin: 12px 0 4px; }
+.pricing-amount span { font-size: var(--valoric-body); color: var(--valoric-text-faint); font-weight: 400; }
+.pricing-desc { font-size: var(--valoric-body); color: var(--valoric-text-dim); margin-bottom: 24px; }
+.pricing-features { list-style: none; margin-bottom: 24px; }
+.pricing-features li {
+  font-size: var(--valoric-body); color: var(--valoric-text-dim); padding: 6px 0;
+  display: flex; gap: 8px; align-items: center;
+}
+.pricing-features li::before { content: "✓"; color: var(--valoric-accent); font-weight: 600; }
+.pricing-card .valoric-btn { width: 100%; }
+
+/* CTA */
+.cta-section { text-align: center; background: var(--valoric-surface); }
+.cta-section .valoric-display { margin-bottom: 12px; font-size: 24px; }
+.cta-section .valoric-body { margin-bottom: 24px; }
+.cta-section .valoric-btn { padding: 12px 32px; font-size: 14px; }
+
+/* Footer */
+footer {
+  border-top: 1px solid var(--valoric-border); padding: 48px 24px 32px;
+  background: var(--valoric-bg);
+}
+.footer-grid {
+  display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 32px; margin-bottom: 48px;
+}
+.footer-brand .valoric-body { margin-top: 12px; max-width: 280px; }
+.footer-col .valoric-label { display: block; margin-bottom: 12px; color: var(--valoric-text); }
+.footer-col a { display: block; color: var(--valoric-text-dim); font-size: var(--valoric-body); margin-bottom: 8px; }
+.footer-col a:hover { color: var(--valoric-text); }
+.footer-bottom {
+  display: flex; justify-content: space-between; align-items: center;
+  padding-top: 24px; border-top: 1px solid var(--valoric-border);
+}
+
+.section-header { text-align: center; margin-bottom: 48px; }
+.section-header .valoric-title { margin-bottom: 8px; }
+
+@media (max-width: 1440px) {
+  .valoric-container { max-width: 1000px; }
+}
+@media (max-width: 768px) {
+  .valoric-display { font-size: 24px; }
+  .valoric-section { padding: 48px 0; }
+  .features-grid-3, .testimonials-grid, .pricing-grid { grid-template-columns: 1fr; }
+  .steps-grid { grid-template-columns: 1fr; max-width: 320px; margin: 0 auto; }
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: 24px; }
+  .nav-links { display: none; }
+  .hero { padding: 48px 24px 32px; }
+  .email-capture { flex-direction: column; }
+  .logo-proof-inner { gap: 24px; }
+}
+@media (max-width: 320px) {
+  .valoric-display { font-size: 20px; }
+  .valoric-container { padding: 0 16px; }
+  .footer-grid { grid-template-columns: 1fr; }
+  .footer-bottom { flex-direction: column; gap: 8px; text-align: center; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Flow<span>trace</span></div>
+  <div class="nav-links">
+    <a href="#features">Features</a>
+    <a href="#how-it-works">How it works</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#" class="valoric-btn valoric-btn-primary">Sign up free</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <h1 class="valoric-display">Your remote team is losing 10 hours a week to status meetings. Take it back.</h1>
+  <p class="valoric-body">Flowtrace automates sprint tracking, PR reviews, and async standups so your engineers can focus on what they do best — writing code.</p>
+  <div class="email-capture">
+    <input type="email" class="email-input" placeholder="Enter your work email">
+    <a href="#" class="valoric-btn valoric-btn-primary">Get started</a>
+  </div>
+  <p class="hero-trust">Free 14-day trial · No credit card · Set up in 30 minutes</p>
+</header>
+
+<aside class="logo-proof">
+  <p class="valoric-label">Trusted by engineering teams at</p>
+  <div class="logo-proof-inner">
+    <span class="logo-item">Krypton Labs</span>
+    <span class="logo-item">Northwind</span>
+    <span class="logo-item">Driftwood</span>
+    <span class="logo-item">Vanta</span>
+    <span class="logo-item">Pilot</span>
+  </div>
+</aside>
+
+<main>
+  <section id="features" class="valoric-section">
+    <div class="valoric-container">
+      <div class="section-header">
+        <p class="valoric-label">Features</p>
+        <h2 class="valoric-title">Built for engineers who hate unnecessary meetings</h2>
+        <p class="valoric-body">Every feature in Flowtrace exists to give your team time back. No bloat, no complexity.</p>
+      </div>
+      <div class="features-grid-3">
+        <article class="valoric-card">
+          <div class="card-icon">⚡</div>
+          <h3 class="valoric-title">Sprint Dashboard</h3>
+          <p class="valoric-body">Real-time burndown charts and velocity tracking. See exactly where your sprint stands without scheduling another meeting.</p>
+        </article>
+        <article class="valoric-card">
+          <div class="card-icon">🔀</div>
+          <h3 class="valoric-title">PR Pipeline View</h3>
+          <p class="valoric-body">Every pull request tracked from open to merge. Know which PRs are stuck and who needs a nudge — automatically.</p>
+        </article>
+        <article class="valoric-card">
+          <div class="card-icon">🌍</div>
+          <h3 class="valoric-title">Async Standups</h3>
+          <p class="valoric-body">Team members post updates in their own time zone. Flowtrace compiles a daily digest so you read, not meet.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="how-it-works" class="valoric-section" style="background: var(--valoric-surface);">
+    <div class="valoric-container">
+      <div class="section-header">
+        <p class="valoric-label">How It Works</p>
+        <h2 class="valoric-title">Three steps to meeting-free project management</h2>
+      </div>
+      <div class="steps-grid">
+        <div class="step">
+          <div class="step-number">1</div>
+          <h3 class="valoric-title">Connect your repos</h3>
+          <p class="valoric-body">Link your GitHub or GitLab account. Flowtrace auto-imports your issues, PRs, and team structure in under 60 seconds.</p>
+        </div>
+        <div class="step">
+          <div class="step-number">2</div>
+          <h3 class="valoric-title">Invite your team</h3>
+          <p class="valoric-body">Add your engineers by email. They set their time zone and working hours. Flowtrace handles the rest.</p>
+        </div>
+        <div class="step">
+          <div class="step-number">3</div>
+          <h3 class="valoric-title">Ship faster</h3>
+          <p class="valoric-body">Sprint tracking, PR reviews, and standups run automatically. Your team gets back to building instead of reporting.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="valoric-section">
+    <div class="valoric-container">
+      <div class="section-header">
+        <p class="valoric-label">Testimonials</p>
+        <h2 class="valoric-title">Join 2,400+ teams already shipping faster</h2>
+      </div>
+      <div class="testimonials-grid">
+        <article class="testimonial-card">
+          <p class="valoric-body">"We eliminated daily standups entirely. Flowtrace's async updates gave us back 10 hours per engineer every sprint."</p>
+          <div class="testimonial-author">
+            <div class="avatar">MR</div>
+            <div>
+              <div class="author-name">Maya Rodriguez</div>
+              <div class="author-role">VP Engineering, Krypton Labs</div>
+            </div>
+          </div>
+        </article>
+        <article class="testimonial-card">
+          <p class="valoric-body">"Our PR review time dropped from 48 hours to under 6. The pipeline view makes bottlenecks impossible to ignore."</p>
+          <div class="testimonial-author">
+            <div class="avatar">JL</div>
+            <div>
+              <div class="author-name">James Liu</div>
+              <div class="author-role">Staff Engineer, Northwind</div>
+            </div>
+          </div>
+        </article>
+        <article class="testimonial-card">
+          <p class="valoric-body">"New hires used to take three weeks to understand our workflow. With Flowtrace, they're productive on day one."</p>
+          <div class="testimonial-author">
+            <div class="avatar">SK</div>
+            <div>
+              <div class="author-name">Sarah Kim</div>
+              <div class="author-role">Engineering Manager, Driftwood</div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing" class="valoric-section" style="background: var(--valoric-surface);">
+    <div class="valoric-container">
+      <div class="section-header">
+        <p class="valoric-label">Pricing</p>
+        <h2 class="valoric-title">Start free, scale when ready</h2>
+        <p class="valoric-body">No credit card required. Cancel anytime.</p>
+      </div>
+      <div class="pricing-grid">
+        <article class="pricing-card">
+          <div class="pricing-tier">Starter</div>
+          <div class="pricing-amount">$0<span>/month</span></div>
+          <p class="pricing-desc">For small teams getting started.</p>
+          <ul class="pricing-features">
+            <li>Up to 5 members</li>
+            <li>Sprint dashboard</li>
+            <li>Async standups</li>
+            <li>GitHub integration</li>
+          </ul>
+          <a href="#" class="valoric-btn valoric-btn-secondary">Sign up free</a>
+        </article>
+        <article class="pricing-card featured">
+          <div class="pricing-tier">Team</div>
+          <div class="pricing-amount">$12<span>/user/month</span></div>
+          <p class="pricing-desc">For growing teams that need full visibility.</p>
+          <ul class="pricing-features">
+            <li>Unlimited members</li>
+            <li>PR pipeline view</li>
+            <li>Dependency mapping</li>
+            <li>Time zone intelligence</li>
+            <li>Slack and GitLab integrations</li>
+          </ul>
+          <a href="#" class="valoric-btn valoric-btn-primary">Start free trial</a>
+        </article>
+        <article class="pricing-card">
+          <div class="pricing-tier">Organization</div>
+          <div class="pricing-amount">$24<span>/user/month</span></div>
+          <p class="pricing-desc">For multi-team orgs with compliance needs.</p>
+          <ul class="pricing-features">
+            <li>Everything in Team</li>
+            <li>SOC 2 compliance</li>
+            <li>SCIM provisioning</li>
+            <li>Custom retention policies</li>
+            <li>Priority support</li>
+          </ul>
+          <a href="#" class="valoric-btn valoric-btn-secondary">Contact sales</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-section valoric-section">
+    <div class="valoric-container">
+      <h2 class="valoric-display">Ready to get your 10 hours back?</h2>
+      <p class="valoric-body">Start your free trial now. No credit card. No commitment.</p>
+      <a href="#" class="valoric-btn valoric-btn-primary">Sign up for free</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="valoric-container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="nav-logo">Flow<span>trace</span></div>
+        <p class="valoric-body">Project management built for remote engineering teams that ship software, not status reports.</p>
+      </div>
+      <div class="footer-col">
+        <span class="valoric-label">Product</span>
+        <a href="#">Features</a>
+        <a href="#">Pricing</a>
+        <a href="#">Integrations</a>
+        <a href="#">Changelog</a>
+      </div>
+      <div class="footer-col">
+        <span class="valoric-label">Company</span>
+        <a href="#">About</a>
+        <a href="#">Blog</a>
+        <a href="#">Careers</a>
+        <a href="#">Contact</a>
+      </div>
+      <div class="footer-col">
+        <span class="valoric-label">Legal</span>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Security</a>
+        <a href="#">GDPR</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class="valoric-caption">© 2025 Flowtrace Inc. All rights reserved.</span>
+      <span class="valoric-caption">Made with care for remote teams everywhere.</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

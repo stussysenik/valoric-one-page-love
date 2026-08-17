@@ -1,7 +1,7 @@
+// Empty PostCSS config — no plugins needed.
+// The Valoric design system is pure CSS: tokens + semantic utilities.
 const config = {
-  plugins: {
-    "@tailwindcss/postcss": {},
-  },
-};
+  plugins: {},
+}
 
-export default config;
+export default config

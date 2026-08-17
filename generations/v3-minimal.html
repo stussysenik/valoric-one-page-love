@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flowtrace — Ship Software, Not Status Reports</title>
+<style>
+:root {
+  --valoric-bg: #0E0E10;
+  --valoric-surface: #17171C;
+  --valoric-surface2: #1F1F26;
+  --valoric-border: #2C2C35;
+  --valoric-border-strong: #3A3A45;
+  --valoric-text: #EDEDF0;
+  --valoric-text-dim: #9A9AA6;
+  --valoric-text-faint: #63636E;
+  --valoric-accent: #5C7CFF;
+  --valoric-accent-hover: #7192FF;
+  --valoric-accent-pressed: #4665E0;
+  --valoric-danger: #FF5C5C;
+  --valoric-radius-control: 2px;
+  --valoric-radius-card: 4px;
+  --valoric-radius-panel: 6px;
+  --valoric-radius-dialog: 8px;
+  --valoric-radius-pill: 999px;
+  --valoric-display: 28px;
+  --valoric-title: 20px;
+  --valoric-heading: 15px;
+  --valoric-body: 13px;
+  --valoric-label: 12px;
+  --valoric-caption: 11px;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 16px; scroll-behavior: smooth; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  background-color: var(--valoric-bg);
+  color: var(--valoric-text);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--valoric-accent); text-decoration: none; transition: color 0.15s; }
+a:hover { color: var(--valoric-accent-hover); }
+
+.valoric-container { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+.valoric-section { padding: 64px 0; }
+
+nav {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 16px 24px; border-bottom: 1px solid var(--valoric-border);
+  background: var(--valoric-bg); position: sticky; top: 0; z-index: 100;
+}
+.nav-logo { font-size: var(--valoric-title); font-weight: 700; color: var(--valoric-text); }
+.nav-logo span { color: var(--valoric-accent); }
+.nav-links { display: flex; gap: 24px; align-items: center; }
+.nav-links a { color: var(--valoric-text-dim); font-size: var(--valoric-body); }
+.nav-links a:hover { color: var(--valoric-text); }
+
+.valoric-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  font-family: inherit; font-size: var(--valoric-body); font-weight: 600;
+  padding: 8px 16px; border-radius: var(--valoric-radius-control);
+  border: 1px solid transparent; cursor: pointer; transition: all 0.15s;
+  text-decoration: none; line-height: 1.4;
+}
+.valoric-btn-primary {
+  background: var(--valoric-accent); color: var(--valoric-color-text); border-color: var(--valoric-accent);
+}
+.valoric-btn-primary:hover { background: var(--valoric-accent-hover); border-color: var(--valoric-accent-hover); color: var(--valoric-color-text); }
+.valoric-btn-primary:active { background: var(--valoric-accent-pressed); border-color: var(--valoric-accent-pressed); }
+
+.valoric-display { font-size: var(--valoric-display); font-weight: 700; line-height: 1.2; letter-spacing: -0.02em; }
+.valoric-title { font-size: var(--valoric-title); font-weight: 600; line-height: 1.3; }
+.valoric-heading { font-size: var(--valoric-heading); font-weight: 600; line-height: 1.4; }
+.valoric-body { font-size: var(--valoric-body); color: var(--valoric-text-dim); line-height: 1.6; }
+.valoric-label { font-size: var(--valoric-label); font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--valoric-text-faint); }
+.valoric-caption { font-size: var(--valoric-caption); color: var(--valoric-text-faint); }
+
+/* Hero — minimal, single strong headline */
+.hero {
+  text-align: center; padding: 64px 24px 48px;
+  max-width: 680px; margin: 0 auto;
+}
+.hero .valoric-display { margin-bottom: 24px; font-size: 32px; }
+.hero .valoric-btn { padding: 14px 32px; font-size: 15px; }
+
+/* Features — icon focused */
+.features-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+.valoric-card {
+  text-align: center; padding: 32px 24px;
+}
+.card-icon-large {
+  width: 56px; height: 56px; border-radius: var(--valoric-radius-card);
+  background: rgba(92, 124, 255, 0.1); display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 20px; font-size: 24px;
+}
+.valoric-card .valoric-title { font-size: 17px; margin-bottom: 8px; }
+.valoric-card .valoric-body { font-size: var(--valoric-body); }
+
+/* Logo bar */
+.logo-bar {
+  background: var(--valoric-surface); border-top: 1px solid var(--valoric-border);
+  border-bottom: 1px solid var(--valoric-border); padding: 40px 24px;
+}
+.logo-bar-inner {
+  display: flex; align-items: center; justify-content: center;
+  gap: 48px; flex-wrap: wrap; opacity: 0.5;
+}
+.logo-item {
+  font-size: 16px; font-weight: 700; color: var(--valoric-text-dim);
+  letter-spacing: 0.02em;
+}
+
+/* Footer — minimal */
+footer {
+  border-top: 1px solid var(--valoric-border); padding: 32px 24px;
+  text-align: center;
+}
+.footer-links { display: flex; justify-content: center; gap: 24px; margin-bottom: 16px; }
+.footer-links a { color: var(--valoric-text-dim); font-size: var(--valoric-body); }
+.footer-links a:hover { color: var(--valoric-text); }
+
+@media (max-width: 1440px) {
+  .valoric-container { max-width: 880px; }
+}
+@media (max-width: 768px) {
+  .valoric-display { font-size: 24px; }
+  .hero .valoric-display { font-size: 26px; }
+  .valoric-section { padding: 48px 0; }
+  .features-grid-3 { grid-template-columns: 1fr; max-width: 400px; margin: 0 auto; }
+  .nav-links { display: none; }
+  .logo-bar-inner { gap: 24px; }
+  .hero { padding: 48px 24px 32px; }
+}
+@media (max-width: 320px) {
+  .valoric-display { font-size: 20px; }
+  .hero .valoric-display { font-size: 22px; }
+  .valoric-container { padding: 0 16px; }
+  .footer-links { flex-direction: column; gap: 12px; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Flow<span>trace</span></div>
+  <div class="nav-links">
+    <a href="#features">Features</a>
+    <a href="#" class="valoric-btn valoric-btn-primary">Get started</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <h1 class="valoric-display">Project management that disappears into your workflow</h1>
+  <a href="#" class="valoric-btn valoric-btn-primary">Start free trial</a>
+</header>
+
+<main>
+  <section id="features" class="valoric-section">
+    <div class="valoric-container">
+      <div class="features-grid-3">
+        <article class="valoric-card">
+          <div class="card-icon-large">⚡</div>
+          <h3 class="valoric-title">Sprint Dashboard</h3>
+          <p class="valoric-body">Real-time burndown charts and velocity tracking updated from your Git activity. No manual status entry required.</p>
+        </article>
+        <article class="valoric-card">
+          <div class="card-icon-large">🔀</div>
+          <h3 class="valoric-title">PR Pipeline</h3>
+          <p class="valoric-body">Every pull request tracked from open to merge. Automatic reviewer suggestions based on code ownership.</p>
+        </article>
+        <article class="valoric-card">
+          <div class="card-icon-large">🌍</div>
+          <h3 class="valoric-title">Async Standups</h3>
+          <p class="valoric-body">Daily digests compiled from real work activity. Your team reads updates on their own schedule.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <aside class="logo-bar">
+    <div class="logo-bar-inner">
+      <span class="logo-item">Krypton Labs</span>
+      <span class="logo-item">Northwind</span>
+      <span class="logo-item">Driftwood</span>
+      <span class="logo-item">Vanta</span>
+      <span class="logo-item">Pilot</span>
+      <span class="logo-item">Meridian</span>
+    </div>
+  </aside>
+</main>
+
+<footer>
+  <div class="footer-links">
+    <a href="#">Privacy</a>
+    <a href="#">Terms</a>
+    <a href="#">Security</a>
+    <a href="#">Status</a>
+  </div>
+  <p class="valoric-caption">© 2025 Flowtrace Inc.</p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,58 @@
+// ============================================================
+// ESLint Configuration — Matt Pocock Style
+// Strict TypeScript, exhaustive matching, no any, no escapes
+// ============================================================
+
+{
+  "extends": [
+    "next/core-web-vitals",
+    "next/typescript"
+  ],
+  "rules": {
+    // No any — ever
+    "@typescript-eslint/no-explicit-any": "error",
+
+    // No non-null assertions — handle null properly
+    "@typescript-eslint/no-non-null-assertion": "error",
+
+    // No unused variables — keep the codebase clean
+    "@typescript-eslint/no-unused-vars": ["error", {
+      "argsIgnorePattern": "^_",
+      "varsIgnorePattern": "^_"
+    }],
+
+    // Prefer ReadonlyArray over mutable arrays
+    "@typescript-eslint/prefer-readonly-parameter-types": "warn",
+
+    // No floating promises — always handle async
+    "@typescript-eslint/no-floating-promises": "error",
+
+    // Consistent type imports
+    "@typescript-eslint/consistent-type-imports": ["error", {
+      "prefer": "type-imports"
+    }],
+
+    // No magic numbers — use named constants
+    "no-magic-numbers": ["warn", {
+      "ignore": [0, 1, 2, -1],
+      "ignoreArrayIndexes": true,
+      "enforceConst": true,
+      "detectObjects": false
+    }],
+
+    // No console in production
+    "no-console": ["warn", { "allow": ["warn", "error"] }],
+
+    // Consistent return
+    "consistent-return": "error",
+
+    // No unreachable code
+    "no-unreachable": "error",
+
+    // Prefer const
+    "prefer-const": "error",
+
+    // No var
+    "no-var": "error"
+  }
+}

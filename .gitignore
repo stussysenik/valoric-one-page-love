@@ -39,3 +39,13 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# database
+data/
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+
+# drizzle migrations (generated)
+/drizzle
