@@ -1,7 +1,3 @@
-// ============================================================
-// Valoric Dashboard — User's generated apps
-// ============================================================
-
 import Link from 'next/link'
 import { redirect } from 'next/navigation'
 import { auth } from '@/lib/auth'
@@ -61,15 +57,26 @@ export default async function DashboardPage() {
                 <div className="app-card-header">
                   <span className={`app-status app-status--${app.status}`}>{app.status}</span>
                   <span className="app-date">
-                    {new Date(app.createdAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}
+                    {new Date(app.createdAt).toLocaleDateString('en-US', {
+                      month: 'short',
+                      day: 'numeric',
+                    })}
                   </span>
                 </div>
                 <h3 className="app-brief">{app.brief}</h3>
                 <div className="app-card-actions">
                   {app.status === 'deployed' && app.slug ? (
-                    <Link href={`/api/showcase/${app.slug}`} target="_blank" className="app-action">View live →</Link>
+                    <Link
+                      href={`/api/showcase/${app.slug}`}
+                      target="_blank"
+                      className="app-action"
+                    >
+                      View live →
+                    </Link>
                   ) : (
-                    <Link href={`/tool?appId=${app.appId}`} className="app-action">Open in tool →</Link>
+                    <Link href={`/tool?appId=${app.appId}`} className="app-action">
+                      Deploy →
+                    </Link>
                   )}
                 </div>
               </article>

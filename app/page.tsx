@@ -3,73 +3,201 @@
 import Link from 'next/link'
 import { useState } from 'react'
 
-const templates = [
-  { slug: 'v3-minimal', name: 'The essentialist', type: 'Minimal', color: 'coral', note: 'One clear idea. Zero noise.' },
-  { slug: 'v2-problem-solution', name: 'The sharpener', type: 'Problem → solution', color: 'blue', note: 'Make the cost of waiting obvious.' },
-  { slug: 'v6-story', name: 'The storyteller', type: 'Story-driven', color: 'purple', note: 'Turn the product into a point of view.' },
+const showcase = [
+  { slug: 'v3-minimal', name: 'Minimal', note: 'One clear idea. Zero noise.', color: 'coral' },
+  { slug: 'v2-problem-solution', name: 'Problem/Solution', note: 'Make the cost of inaction obvious.', color: 'blue' },
+  { slug: 'v6-story', name: 'Story-driven', note: 'Turn the product into a point of view.', color: 'purple' },
 ]
 
-const capabilities = [
-  ['01', 'Brief', 'Turn a messy product thought into a precise creative direction.'],
-  ['02', 'Compose', 'Explore six information architectures at the same time.'],
-  ['03', 'Refine', 'Edit copy, tokens, and structure in one lightweight workspace.'],
-  ['04', 'Ship', 'Download clean HTML that belongs to you and works anywhere.'],
+const steps = [
+  ['01', 'Describe', 'What are you building? Who is it for? What should visitors do?'],
+  ['02', 'Generate', 'Six distinct landing pages appear simultaneously — each a different angle on your brief.'],
+  ['03', 'Choose', 'Compare, pick a direction, deploy to a custom URL. Own the HTML.'],
 ]
 
 export default function LandingPage() {
-  const [activeTemplate, setActiveTemplate] = useState(templates[0])
+  const [active, setActive] = useState(showcase[0])
 
   return (
     <main className="site-shell">
-      <nav className="nav container" aria-label="Primary navigation">
+      <nav className="nav container" aria-label="Primary">
         <Link href="/" className="wordmark"><span className="wordmark-mark">V</span> valoric</Link>
         <div className="nav-links">
-          <a href="#proof">Proof</a><a href="#kernel">Kernel</a><a href="#principles">Principles</a>
-          <Link href="/tool" className="nav-cta">Open the studio <span>↗</span></Link>
+          <a href="#how">How it works</a>
+          <a href="#work">Examples</a>
+          <a href="#pricing">Pricing</a>
+          <Link href="/login" className="nav-secondary">Sign in</Link>
+          <Link href="/tool" className="nav-cta">Start generating <span>↗</span></Link>
         </div>
       </nav>
 
       <section className="hero container">
         <div className="hero-copy">
-          <p className="eyebrow"><span className="status-dot" /> The always-available design system</p>
-          <h1>Build the page<br /><em>your product</em><br />deserves.</h1>
-          <p className="hero-lede">Valoric is the quiet, capable workspace for B2B teams who care how their ideas land. Brief it once. Shape the signal. Ship the sharpest version.</p>
+          <p className="eyebrow"><span className="status-dot" /> Landing pages in seconds, not weeks</p>
+          <h1>Describe what you&apos;re building.<br /><em>Get six landing pages back.</em></h1>
+          <p className="hero-lede">
+            Valoric generates six distinct, production-ready landing pages from your brief.
+            Each one meets quality standards. All of them yours to deploy.
+          </p>
           <div className="hero-actions">
-            <Link href="/tool" className="button button-primary">Start with a brief <span>→</span></Link>
-            <a href="#proof" className="text-link">See generated work <span>↓</span></a>
+            <Link href="/tool" className="button button-primary">Generate your first page <span>→</span></Link>
+            <a href="#work" className="text-link">See examples <span>↓</span></a>
           </div>
-          <div className="hero-meta"><span>✦ Six directions</span><span>⌁ Quality-gated</span><span>↗ Yours to ship</span></div>
+          <div className="hero-meta">
+            <span>✦ No credit card to try</span>
+            <span>⌁ 3 free generations</span>
+            <span>↗ Deploy to your domain</span>
+          </div>
         </div>
-        <div className="hero-art" aria-label="A preview of the Valoric studio">
+        <div className="hero-art" aria-label="Valoric studio preview">
           <div className="art-topline"><span>VALORIC / STUDIO</span><span>● LIVE</span></div>
           <div className="art-grid-lines" />
-          <div className="art-copy"><span className="art-kicker">A better working rhythm</span><strong>Make room<br /><i>for the good stuff.</i></strong><span className="art-arrow">↗</span></div>
-          <div className="art-note">BRIEF / 001<br /><b>Remote work,<br />without the drag.</b></div>
-          <div className="art-footer"><span>01 — 06</span><span>SCROLL TO EXPLORE ↓</span></div>
+          <div className="art-copy">
+            <span className="art-kicker">Brief</span>
+            <strong>An AI writing coach<br /><i>for technical teams.</i></strong>
+            <span className="art-arrow">↗</span>
+          </div>
+          <div className="art-note">OUTPUT / 001<br /><b>Six directions.<br />One deployable page.</b></div>
+          <div className="art-footer"><span>01 — 06</span><span>GENERATED IN 12s</span></div>
         </div>
       </section>
 
-      <section className="proof-section" id="proof">
+      <section className="how-section" id="how">
         <div className="container">
-          <div className="section-heading"><div><p className="eyebrow">01 / The proof</p><h2>Good taste,<br /><em>on demand.</em></h2></div><p>Not a moodboard. Not a promise. These are complete, responsive pages generated by the system — ready to inspect, edit, and ship.</p></div>
-          <div className="proof-layout">
-            <div className="template-list" role="tablist" aria-label="Generated directions">
-              {templates.map((template, index) => <button key={template.slug} className={`template-tab ${activeTemplate.slug === template.slug ? 'is-active' : ''}`} onClick={() => setActiveTemplate(template)} role="tab" aria-selected={activeTemplate.slug === template.slug}><span>0{index + 1}</span><b>{template.name}</b><small>{template.type}</small><i>↗</i></button>)}
-              <Link href="/tool" className="template-more">Generate your own direction <span>→</span></Link>
+          <div className="section-heading">
+            <div>
+              <p className="eyebrow">How it works</p>
+              <h2>Three steps.<br /><em>No design skills required.</em></h2>
             </div>
-            <div className={`preview-frame ${activeTemplate.color}`}><div className="preview-toolbar"><span><i /><i /><i /></span><b>{activeTemplate.slug}.html</b><span className="passed">✓ 5/5 gates</span></div><div className="preview-window"><iframe key={activeTemplate.slug} title={`${activeTemplate.name} generated website`} src={`/api/showcase/${activeTemplate.slug}`} loading="lazy" /></div><div className="preview-caption"><span><b>{activeTemplate.name}</b><br />{activeTemplate.note}</span><a href={`/api/showcase/${activeTemplate.slug}`} target="_blank" rel="noreferrer">Open full page ↗</a></div></div>
+            <p>The entire loop — brief to deployed page — takes less than a minute.</p>
+          </div>
+          <div className="steps-grid">
+            {steps.map(([number, title, copy]) => (
+              <div className="step" key={number}>
+                <span className="step-number">{number}</span>
+                <h3>{title}</h3>
+                <p>{copy}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
 
-      <section className="kernel-section" id="kernel"><div className="container kernel-grid"><div><p className="eyebrow">02 / The micro-kernel</p><h2>Small enough<br />to stay <em>sharp.</em></h2><p className="section-copy">The product is deliberately compact: a brief, a set of composable decisions, and a quality loop that keeps the output honest. No dashboard sprawl. No black box.</p><Link href="/tool" className="text-link">Open the working surface <span>↗</span></Link></div><div className="capability-list">{capabilities.map(([number, title, copy]) => <div className="capability" key={number}><span>{number}</span><div><h3>{title}</h3><p>{copy}</p></div><b>↗</b></div>)}</div></div></section>
+      <section className="proof-section" id="work">
+        <div className="container">
+          <div className="section-heading">
+            <div>
+              <p className="eyebrow">Generated work</p>
+              <h2>Six directions.<br /><em>One brief.</em></h2>
+            </div>
+            <p>Each variation explores a different information architecture. Same product, six distinct angles.</p>
+          </div>
+          <div className="proof-layout">
+            <div className="template-list" role="tablist" aria-label="Generated directions">
+              {showcase.map((item, index) => (
+                <button
+                  key={item.slug}
+                  className={`template-tab ${active.slug === item.slug ? 'is-active' : ''}`}
+                  onClick={() => setActive(item)}
+                  role="tab"
+                  aria-selected={active.slug === item.slug}
+                >
+                  <span>0{index + 1}</span>
+                  <b>{item.name}</b>
+                  <small>{item.note}</small>
+                  <i>↗</i>
+                </button>
+              ))}
+              <Link href="/tool" className="template-more">Generate your own <span>→</span></Link>
+            </div>
+            <div className={`preview-frame ${active.color}`}>
+              <div className="preview-toolbar">
+                <span><i /><i /><i /></span>
+                <b>{active.slug}.html</b>
+                <span className="passed">✓ Quality gates passed</span>
+              </div>
+              <div className="preview-window">
+                <iframe
+                  key={active.slug}
+                  title={`${active.name} generated landing page`}
+                  src={`/api/showcase/${active.slug}`}
+                  loading="lazy"
+                />
+              </div>
+              <div className="preview-caption">
+                <span><b>{active.name}</b><br />{active.note}</span>
+                <a href={`/api/showcase/${active.slug}`} target="_blank" rel="noreferrer">Open full page ↗</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
 
-      <section className="principles-section" id="principles"><div className="container"><p className="eyebrow">03 / Working principles</p><div className="principles"><article><span>01</span><h3>Clarity<br />beats volume.</h3><p>Every surface earns its place. The suite helps teams decide what matters before it asks them to decorate.</p></article><article><span>02</span><h3>Range<br />before polish.</h3><p>See materially different directions early. Better choices happen when the first idea is not the only idea.</p></article><article><span>03</span><h3>Ownership<br />is a feature.</h3><p>Your final page is plain, portable HTML. No lock-in, no mystery layer between your team and the work.</p></article></div></div></section>
+      <section className="pricing-section" id="pricing">
+        <div className="container">
+          <div className="section-heading">
+            <div>
+              <p className="eyebrow">Pricing</p>
+              <h2>Start free.<br /><em>Scale with usage.</em></h2>
+            </div>
+            <p>Free to try. Paid plans for teams who need volume and collaboration.</p>
+          </div>
+          <div className="pricing-grid">
+            <article className="pricing-card">
+              <span className="pricing-tier">Free</span>
+              <h3>$0 <small>/ month</small></h3>
+              <p className="pricing-desc">For trying Valoric and small projects.</p>
+              <ul className="pricing-features">
+                <li>3 generations per month</li>
+                <li>1 deployment</li>
+                <li>All 6 variations</li>
+                <li>Quality-gated output</li>
+              </ul>
+              <Link href="/tool" className="button button-secondary">Start free →</Link>
+            </article>
+            <article className="pricing-card pricing-featured">
+              <span className="pricing-tier">Pro</span>
+              <h3>$29 <small>/ month</small></h3>
+              <p className="pricing-desc">For founders and marketers shipping regularly.</p>
+              <ul className="pricing-features">
+                <li>50 generations per month</li>
+                <li>Unlimited deployments</li>
+                <li>Custom domains</li>
+                <li>Download HTML</li>
+                <li>Email support</li>
+              </ul>
+              <Link href="/tool" className="button button-primary">Start Pro trial →</Link>
+            </article>
+            <article className="pricing-card">
+              <span className="pricing-tier">Team</span>
+              <h3>$149 <small>/ month</small></h3>
+              <p className="pricing-desc">For agencies and growth teams.</p>
+              <ul className="pricing-features">
+                <li>200 generations per month</li>
+                <li>Up to 10 seats</li>
+                <li>Shared workspace</li>
+                <li>Brand templates</li>
+                <li>Priority support</li>
+              </ul>
+              <Link href="/tool" className="button button-secondary">Start Team trial →</Link>
+            </article>
+          </div>
+        </div>
+      </section>
 
-      <section className="pricing-section" id="pricing"><div className="container"><div className="section-heading"><div><p className="eyebrow">04 / A sane commercial model</p><h2>Start small.<br /><em>Grow with proof.</em></h2></div><p>Simple levels for the people actually making the work. Upgrade when the workflow earns it — not because a feature was put behind a gate.</p></div><div className="pricing-grid"><article><span>For one good page</span><h3>$19 <small>/ brief</small></h3><p>Six directions, quality gates, portable HTML.</p><Link href="/tool">Start a brief ↗</Link></article><article className="pricing-featured"><span>For a small team</span><h3>$149 <small>/ month</small></h3><p>Unlimited exploration, shared projects, reusable systems.</p><Link href="/tool">Join the studio ↗</Link></article><article><span>For the design partner</span><h3>Custom</h3><p>Team seats, client workspaces, brand-specific kernels.</p><a href="mailto:hello@valoric.studio">Talk to us ↗</a></article></div></div></section>
+      <section className="final-cta">
+        <div className="container">
+          <p className="eyebrow">Ready when you are</p>
+          <h2>Bring the brief.<br /><em>Leave with six pages.</em></h2>
+          <Link href="/tool" className="button button-light">Open Valoric Studio <span>↗</span></Link>
+        </div>
+      </section>
 
-      <section className="final-cta"><div className="container"><p className="eyebrow">Your next best page is waiting</p><h2>Bring the brief.<br /><em>Leave with the signal.</em></h2><Link href="/tool" className="button button-light">Open Valoric Studio <span>↗</span></Link></div></section>
-      <footer className="footer container"><Link href="/" className="wordmark"><span className="wordmark-mark">V</span> valoric</Link><span>Designed for the people doing the work.</span><span>© 2026</span></footer>
+      <footer className="footer container">
+        <Link href="/" className="wordmark"><span className="wordmark-mark">V</span> valoric</Link>
+        <span>Landing pages in seconds, not weeks.</span>
+        <span>© 2026</span>
+      </footer>
     </main>
   )
 }

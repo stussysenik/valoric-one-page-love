@@ -41,7 +41,7 @@ export default function ForgotPasswordPage() {
       <section className="auth-shell">
         <div className="auth-card">
           <p className="studio-eyebrow">Reset password</p>
-          <h1>Let's get<br /><em>you back in.</em></h1>
+          <h1>Let&apos;s get<br /><em>you back in.</em></h1>
 
           {sent ? (
             <p className="auth-success">

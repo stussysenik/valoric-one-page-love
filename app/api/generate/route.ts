@@ -11,8 +11,9 @@ import { AppId, BriefHash, IrHash, HtmlHash } from '@/lib/types'
 import { createRegistry, RegistryEntry } from '@/lib/registry'
 import { auth } from '@/lib/auth'
 import { canGenerate, recordGeneration } from '@/lib/usage'
-import { db } from '@/lib/db'
-import { apps } from '@/lib/db/schema'
+export const runtime = 'nodejs'
+export const maxDuration = 120
+export const dynamic = 'force-dynamic'
 
 function getModelClient(): OpenAI {
   const apiKey = process.env.CEREBRAS_API_KEY || process.env.OPENAI_API_KEY

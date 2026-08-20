@@ -1,16 +1,17 @@
 import { NextRequest, NextResponse } from 'next/server'
 import bcrypt from 'bcryptjs'
-import { eq } from 'drizzle-orm'
 import { nanoid } from 'nanoid'
+import { eq } from 'drizzle-orm'
 import { db } from '@/lib/db'
 import { users, teams } from '@/lib/db/schema'
 
 export async function POST(req: NextRequest) {
   try {
-    const { email, password, name } = await req.json()
+    const body = await req.json()
+    const { email, password, name } = body
 
-    if (!email || !password || !name) {
-      return NextResponse.json({ error: 'All fields are required.' }, { status: 400 })
+    if (!email || !password) {
+      return NextResponse.json({ error: 'Email and password are required.' }, { status: 400 })
     }
 
     if (password.length < 8) {
@@ -24,26 +25,29 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: 'An account with this email already exists.' }, { status: 409 })
     }
 
-    const passwordHash = await bcrypt.hash(password, 12)
     const userId = nanoid()
     const teamId = nanoid()
 
     await db.insert(users).values({
       id: userId,
       email: normalizedEmail,
-      passwordHash,
-      name,
+      passwordHash: await bcrypt.hash(password, 12),
+      name: name || null,
     })
 
     await db.insert(teams).values({
       id: teamId,
-      name: `${name}'s team`,
+      name: `${name || 'My'} team`,
       ownerId: userId,
       plan: 'free',
     })
 
     return NextResponse.json({ ok: true })
-  } catch {
-    return NextResponse.json({ error: 'Something went wrong. Please try again.' }, { status: 500 })
+  } catch (error) {
+    console.error('[valoric] Registration error:', error)
+    return NextResponse.json(
+      { error: error instanceof Error ? error.message : 'Registration failed' },
+      { status: 500 }
+    )
   }
 }
